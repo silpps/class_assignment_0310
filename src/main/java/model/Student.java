@@ -15,8 +15,9 @@ public class Student {
 
     private String name;
     private String email;
-    private String rank;
     private LocalDate joinDate;
+
+    private AikidoRank rank;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -37,7 +38,7 @@ public class Student {
 
     public Student() {}
 
-    public Student(String name, String email, String rank, LocalDate joinDate) {
+    public Student(String name, String email, AikidoRank rank, LocalDate joinDate) {
         this.name = name;
         this.email = email;
         this.rank = rank;
@@ -64,7 +65,7 @@ public class Student {
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getEmail() { return email; }
-    public String getRank() { return rank; }
+    public AikidoRank getRank() { return rank; }
     public LocalDate getJoinDate() { return joinDate; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
@@ -73,7 +74,7 @@ public class Student {
 
     public void setName(String name) { this.name = name; }
     public void setEmail(String email) { this.email = email; }
-    public void setRank(String rank) { this.rank = rank; }
+    public void setRank(AikidoRank rank) { this.rank = rank; }
     public void setJoinDate(LocalDate joinDate) { this.joinDate = joinDate; }
     public void setTrainingSessions(List<TrainingSession> trainingSessions) { this.trainingSessions = trainingSessions; }
 }

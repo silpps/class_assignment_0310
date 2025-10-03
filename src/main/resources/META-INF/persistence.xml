@@ -1,13 +1,20 @@
-<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             version="2.2">
     <persistence-unit name="aikidoPU">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>model.Student</class>
         <properties>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/week7_inclass"/>
-            <property name="jakarta.persistence.jdbc.user" value="root"/>
-            <property name="jakarta.persistence.jdbc.password" value="Test12"/>
-            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+            <!-- Updated properties for Jakarta Persistence -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.mariadb.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mariadb://localhost:3306/classassignment0310"/>
+            <property name="jakarta.persistence.jdbc.user" value="classassignment_user"/>
+            <property name="jakarta.persistence.jdbc.password" value="very_secure_password"/>
+            <!-- Hibernate properties -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MariaDBDialect"/>
             <property name="hibernate.hbm2ddl.auto" value="update"/>
             <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
 </persistence>

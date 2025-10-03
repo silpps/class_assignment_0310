@@ -1,6 +1,7 @@
 
 import dao.StudentDAO;
 import dao.InstructorDAO;
+import model.AikidoRank;
 import model.Student;
 import model.Instructor;
 import jakarta.persistence.EntityManager;
@@ -23,8 +24,8 @@ public class Main {
         InstructorDAO instructorDAO = new InstructorDAO(em);
 
         // Add sample students
-        Student student1 = new Student("John Doe", "john@example.com", "White Belt", LocalDate.now());
-        Student student2 = new Student("Jane Smith", "jane@example.com", "Yellow Belt", LocalDate.now());
+        Student student1 = new Student("John Doe", "john@example.com", AikidoRank.WHITE_BELT, LocalDate.now());
+        Student student2 = new Student("Jane Smith", "jane@example.com", AikidoRank.YELLOW_BELT, LocalDate.now());
 
         // Save students using the DAO (no need to call em.persist directly)
         studentDAO.save(student1);

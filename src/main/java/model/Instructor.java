@@ -1,6 +1,7 @@
 package model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -11,13 +12,38 @@ public class Instructor {
     private Long id;
 
     private String name;
-    private String specialization;
     private int experienceYears;
+    private String specialization;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL)
     private List<TrainingSession> trainingSessions;
 
-    public Instructor() {}
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+        System.out.println(" PrePersist: Instructor is being created at " + createdAt);
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+        System.out.println(" PreUpdate: Instructor is being updated at " + updatedAt);
+    }
+
+    @PostLoad
+    protected void onPostLoad() {
+        System.out.println(" PostLoad: Instructor entity has been loaded with name: " + name + ", specialization: " + specialization);
+    }
+
+    public Instructor() {
+    }
 
     public Instructor(String name, String specialization, int experienceYears) {
         this.name = name;
@@ -25,13 +51,27 @@ public class Instructor {
         this.experienceYears = experienceYears;
     }
 
-    public boolean getName() {
-        return name != null;
+    public String getName() {
+        return name;
     }
 
-    public Object getSpecialization() {
+    public String getSpecialization() {
         return specialization;
     }
 
-    // Getters and Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setSpecialization(String specialization) {
+        this.specialization = specialization;
+    }
+
+    public int getExperienceYears() {
+        return experienceYears;
+    }
+
+    public void setExperienceYears(int experienceYears) {
+        this.experienceYears = experienceYears;
+    }
 }
